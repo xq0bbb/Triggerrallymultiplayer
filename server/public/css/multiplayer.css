@@ -1,0 +1,99 @@
+/* Trigger Rally multiplayer UI */
+#mp-root { font-family: Ubuntu, Arial, sans-serif; font-size: 14px; color: #222; }
+#mp-root * { box-sizing: border-box; }
+#mp-root .mp-hidden { display: none !important; }
+
+#mp-root #mp-toggle {
+  position: fixed; right: 12px; bottom: 12px; z-index: 50;
+  padding: 8px 14px; border: 0; border-radius: 6px; cursor: pointer;
+  background: #fda; color: #222; font: bold 14px Ubuntu, Arial, sans-serif;
+  box-shadow: 0 0 8px rgba(0,0,0,.5);
+}
+#mp-root #mp-toggle:hover { background: #ffc98c; }
+#mp-root #mp-toggle.mp-active { background: #9e9; }
+
+#mp-panel {
+  position: fixed; right: 12px; bottom: 56px; z-index: 50; width: 320px; max-width: calc(100% - 24px);
+  background: #fda; border-radius: 8px; box-shadow: 0 0 14px rgba(0,0,0,.6);
+  user-select: text; -webkit-user-select: text; cursor: auto;
+}
+#mp-panel .mp-head {
+  padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,.15); font-size: 16px;
+}
+#mp-panel .mp-close { color: #222; text-decoration: none; font-size: 22px; line-height: 1; }
+#mp-panel .mp-body { padding: 12px 14px 14px; }
+#mp-panel label { display: block; margin: 8px 0; font-weight: bold; }
+#mp-panel input, #mp-panel select {
+  display: block; width: 100%; margin-top: 3px; padding: 6px 8px; font: 14px Ubuntu, Arial, sans-serif;
+  border: 1px solid #c9a; border-radius: 4px; background: #fff;
+}
+#mp-panel input::placeholder { text-transform: none; }
+#mp-panel details { margin: 8px 0; }
+#mp-panel summary { cursor: pointer; }
+.mp-hint { margin: 6px 0; opacity: .85; }
+.mp-error { margin: 8px 0; padding: 6px 8px; background: #fcc; border-radius: 4px; color: #800; }
+.mp-roomcode { font-size: 16px; margin-bottom: 8px; }
+.mp-roomcode b { font-size: 22px; letter-spacing: .15em; }
+.mp-roomcode a { font-size: 12px; margin-left: 6px; }
+
+.mp-actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+#mp-root button {
+  padding: 8px 14px; border: 0; border-radius: 5px; cursor: pointer;
+  background: #2a7; color: #fff; font: bold 14px Ubuntu, Arial, sans-serif;
+}
+#mp-root button:hover { background: #3b8; }
+#mp-root button:disabled { opacity: .6; cursor: default; }
+#mp-root button.mp-secondary { background: #876; }
+#mp-root button.mp-secondary:hover { background: #987; }
+.mp-wait { opacity: .8; font-style: italic; }
+
+.mp-row { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 4px; }
+.mp-row.mp-me { background: rgba(255,255,255,.55); font-weight: bold; }
+.mp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,.4); flex: none; }
+.mp-pname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-pinfo { opacity: .75; font-variant-numeric: tabular-nums; }
+.mp-pos { width: 1.4em; text-align: right; opacity: .75; }
+
+/* In-race HUD */
+#mp-hud {
+  position: fixed; right: 12px; top: 56px; z-index: 3; width: 210px; padding: 8px 10px;
+  background: rgba(0,0,0,.55); color: #fff; border-radius: 8px; text-shadow: none;
+}
+#mp-hud .mp-hud-head { margin-bottom: 4px; font-size: 13px; opacity: .9; }
+#mp-hud .mp-hud-head b { font-size: 18px; }
+#mp-hud .mp-row { padding: 2px 4px; }
+#mp-hud .mp-row.mp-me { background: rgba(255,255,255,.2); }
+#mp-hud .mp-hud-foot { margin-top: 6px; text-align: right; font-size: 12px; }
+#mp-hud .mp-hud-foot a { color: #fc9; }
+
+/* Name tags over remote cars */
+#mp-tags { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: hidden; }
+.mp-tag {
+  position: absolute; left: 0; top: 0; display: none; padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 13px; font-weight: bold; will-change: transform;
+}
+.mp-tag .mp-dot { margin-right: 5px; }
+
+/* Results */
+#mp-results {
+  position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 40;
+  display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45);
+}
+#mp-results .mp-card {
+  min-width: 320px; max-width: 90%; padding: 18px 22px; background: #fda; border-radius: 10px;
+  box-shadow: 0 0 20px #000;
+}
+#mp-results h2 { display: block; margin: 0 0 10px; font-size: 22px; }
+#mp-results table { width: 100%; border-collapse: collapse; }
+#mp-results td { padding: 5px 8px; }
+#mp-results tr.mp-me { background: rgba(255,255,255,.55); font-weight: bold; }
+#mp-results .mp-time { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Toasts */
+#mp-toast { position: fixed; left: 50%; top: 60px; transform: translateX(-50%); z-index: 60; pointer-events: none; }
+.mp-toast-item {
+  margin-bottom: 6px; padding: 8px 16px; border-radius: 6px; background: rgba(0,0,0,.75); color: #fff;
+  font-weight: bold; transition: opacity .5s;
+}
+.mp-toast-item.mp-toast-out { opacity: 0; }
